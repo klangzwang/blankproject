@@ -15,3 +15,16 @@ The original documents have **not** been discarded. After copying/merging this p
 
 ## Install
 Merge the `.aistudio/` directory from this archive into the project's existing `.aistudio/` directory. Review filename conflicts before overwriting anything. Do not replace the whole project `.aistudio` directory blindly; preserve existing artifacts such as `.aistudio/artifacts/brain/`.
+
+
+## Version 2 additions
+
+This revision adds explicit WitherCore extension/reuse rules:
+- Deferred Register classes are extension points, including cohesive Block + BlockItem + BlockEntity registration where appropriate.
+- Existing abstract Core classes must be evaluated; useful new abstractions may be introduced.
+- Existing `withercore/client/shader/` infrastructure must be inspected and reused.
+- Applicable `withercore/common/util/` and `common/helper/` methods must be reused.
+- Structural/reusable Core changes require same-task updates to `.aistudio` knowledge, workflows/examples and changelog.
+- Plan Mode must back up an existing persistent Markdown plan before overwriting it.
+
+Merge this `.aistudio/` directory with the current project directory. Preserve existing project-specific `.aistudio` data and artifacts.

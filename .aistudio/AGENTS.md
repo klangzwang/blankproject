@@ -91,3 +91,105 @@ Be precise and transparent. Distinguish:
 - unverified details.
 
 If the request cannot be completed safely without a decision, stop and ask rather than guessing.
+
+
+## 8. WitherCore is an evolving, reusable system
+
+These rules apply to WitherUtils Java/NeoForge development. They are not instructions to implement React frontend features. When frontend behavior is used as a functional reference for Java implementation, translate the behavior into the existing Java architecture; do not copy frontend/UI implementation details into Core.
+
+### 8.1 Deferred Register classes are first-class extension points
+
+Before implementing any feature that registers content, inspect the existing Deferred Register classes and their related registration helpers in the current project. This includes, where present, registrations for:
+- Blocks;
+- BlockItems;
+- BlockEntities / BlockEntityTypes;
+- Items;
+- Menus;
+- Entities;
+- Fluids, sounds, particles, components, recipes and other registered content.
+
+Do not treat these classes as passive files that must never change. Extend them when the current feature reveals a reusable registration capability.
+
+For a block that requires a BlockEntity, assess whether the existing registration API can register the block, its BlockItem and its BlockEntityType as one coherent feature or through a linked/helper registration method. Prefer an ergonomic, consistent API that prevents forgotten companion registrations and keeps registry ownership correct.
+
+Before implementing such an API:
+1. inspect the current Deferred Register implementation and usage sites;
+2. trace registration order, registry keys, suppliers, holders and type dependencies;
+3. check existing initialization classes and conventions;
+4. design the smallest compatible extension;
+5. update relevant call sites only when in scope;
+6. verify registration order and compile-time correctness.
+
+Do not invent method names or assume that a combined registration method is safe. Preserve existing registration APIs unless a deliberate compatible extension is justified. Do not create a second registration framework.
+
+### 8.2 Abstract Core classes must be considered, not avoided by default
+
+When a feature overlaps with behavior already represented by an abstract class in `withercore`, inspect that class and its subclasses before writing concrete feature code.
+
+The agent must actively evaluate:
+- extending the existing abstract class;
+- adding a reusable method or protected extension point;
+- extracting shared behavior into an appropriate existing abstraction;
+- creating a new abstract base class when several related implementations can benefit;
+- keeping the implementation concrete when abstraction would add needless complexity.
+
+Do not reject an abstract class merely because it requires a small extension or because a direct implementation appears quicker. Equally, do not force inheritance where composition or a concrete implementation is better.
+
+If an existing abstract class is not used, or a new one is not introduced despite an apparent reuse opportunity, explain the technical reason and present the most productive alternative. When multiple viable options exist, recommend one and state the trade-offs rather than silently choosing.
+
+### 8.3 Shader infrastructure must be inspected and reused
+
+Before creating, changing or wiring any shader-related feature, inspect all relevant classes under `withercore/client/shader/`.
+
+Treat this package as the project's existing shader-control infrastructure. Identify its current shader lifecycle, registration/loading, uniforms, rendering hooks, resource conventions and reusable helpers before implementing the feature.
+
+Extend or reuse the existing shader classes where they fit. Do not create a parallel shader manager, duplicate shader lifecycle, or one-off shader control path without first demonstrating why the existing system cannot support the requirement. If an extension is needed, update the reusable Core system and its documentation.
+
+### 8.4 Common utilities and helpers are mandatory reuse candidates
+
+Before implementing utility, math, rendering, inventory, resource, tick, color, IO, side/facing, GUI, sound, translation, energy, fluid or block helper behavior, search:
+- `withercore/common/util/`
+- `withercore/common/helper/`
+- other relevant `withercore` packages, including `math` and client helpers where appropriate.
+
+The agent is required to reuse applicable existing functions and classes. Do not write local duplicate logic when a suitable project helper exists.
+
+If no suitable helper exists, assess whether the required behavior belongs in reusable Core:
+- add a focused method to an existing helper when responsibilities match;
+- add a new helper class in the appropriate package when it has a coherent reusable responsibility;
+- add a reusable Core abstraction when multiple related features need the same behavior.
+
+New reusable helpers and functions must be integrated into the project rather than left as isolated unused code. Their consumers must use the shared implementation. Avoid premature abstractions for strictly one-off behavior; explain why a local implementation is preferable when that is the case.
+
+### 8.5 Every structural Core change requires system maintenance
+
+When a task changes the structure or reusable capabilities of `withercore`—including adding, removing, moving or substantially changing a class, helper, abstract base class, shader service or registration API—the agent must participate in maintaining the system documentation.
+
+As part of the same task, after the code change is verified:
+1. update the relevant `.aistudio/knowledge/` document(s);
+2. update or add the class/helper inventory, responsibility, package location and intended use;
+3. document important public/protected methods, inputs, outputs and dependencies without inventing signatures;
+4. record which existing/new classes are expected to reuse it;
+5. update relevant examples, templates or workflows when the usage pattern changes;
+6. add a concise entry to `.aistudio/CHANGELOG.md`;
+7. check existing docs for stale references and correct only those affected by the task.
+
+For a new helper, explicitly identify it as a shared Core helper and show where subsequent features should reuse it. A Core change is not considered fully handed off until both the implementation and its `.aistudio` knowledge entry are updated, or the agent clearly reports why documentation could not be updated.
+
+Do not update documentation to claim code exists before the implementation is actually present and verified. Distinguish implemented, planned and proposed APIs.
+
+### 8.6 Plan Mode Markdown backup is mandatory
+
+When Plan Mode creates or updates a persistent Markdown plan/document that may overwrite an earlier AI Studio plan, preserve the previous version first.
+
+- Backup directory: `.aistudio/backups/plan/`.
+- Before overwriting an existing plan Markdown file, copy its complete current contents into a uniquely named backup.
+- Use a timestamped name such as `YYYY-MM-DD_HH-mm-ss__original-name.md`; add a sequence suffix if a collision occurs.
+- Never replace an earlier backup with a newer one.
+- Never delete or silently truncate the original plan as part of backup creation.
+- If no previous file exists, no backup is needed.
+- Do not create recursive backups of files already stored in the backup directory.
+- After backup, write the new plan and verify both the new file and backup exist and are readable.
+- Mention the backup path in the task report.
+
+This applies to persistent Plan Mode Markdown artifacts. It does not mean every temporary response or chat message must be written to disk.
