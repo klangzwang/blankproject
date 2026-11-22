@@ -80,7 +80,7 @@ Do not create a second architecture document or overwrite the source plan. Use `
 - Inspect the current checkout, not just old snapshots or examples.
 - Follow existing WitherUtils API/Core/Main/Datagen/registration/menu/network conventions.
 - Treat `EXAMPLES.md` as patterns and reference examples, not guaranteed drop-in code. Verify every class, import, method, and API against the current project and target dependency versions.
-- Avoid adding new base classes or helper frameworks when existing project abstractions cover the need.
+- Do not add a new base class or helper framework automatically; however, you MUST evaluate whether extending an existing abstraction or adding a focused reusable abstraction is more productive. Follow section 8.2 and explain the decision.
 
 ## 7. Required response style
 
@@ -193,3 +193,28 @@ When Plan Mode creates or updates a persistent Markdown plan/document that may o
 - Mention the backup path in the task report.
 
 This applies to persistent Plan Mode Markdown artifacts. It does not mean every temporary response or chat message must be written to disk.
+
+
+## 9. Mandatory WitherCore source audit before Java feature work
+
+For every authorized WitherUtils Java task, perform a targeted source audit before proposing or writing implementation code. This requirement is separate from, and does not weaken, the explicit Java authorization gate in section 2.
+
+1. Read `.aistudio/knowledge/wither_core_inventory.md` and the relevant knowledge pages.
+2. Inspect the actual current source files in the relevant package, including call sites and initialization/registration classes.
+3. Search for existing classes, methods, abstract bases, helpers, utilities and shader services before creating new logic.
+4. Treat the inventory as a path index only, never as proof of a method signature or behavior.
+5. If the current checkout differs from the inventory, trust the checkout and update the inventory as part of the same task when the change is durable.
+6. In the plan, explicitly list which existing Core systems will be reused, extended, or deliberately not used and why.
+7. If a productive reusable Core extension is possible but outside the approved task scope, propose it and ask before expanding scope.
+
+A task involving a BlockEntity must inspect both block registration and BlockEntity registration patterns. A task involving rendering/shaders must inspect the existing shader package and relevant renderer hooks. A task involving utility behavior must search both helper and util packages and relevant neighboring Core packages.
+
+## 10. `.aistudio` is maintained as part of the engineering system
+
+A durable WitherCore change is not complete until the implementation and its project knowledge are consistent. Use `workflows/maintain_aistudio_after_core_change.md` and `templates/core_change_record.md`.
+
+Do not update docs ahead of implementation. Do not leave a new reusable Core class undocumented or unused when a shared consumer should adopt it. Report any documentation step that could not be completed.
+
+## 11. Plan Mode Markdown overwrite protection
+
+Follow `knowledge/plan_mode_backup.md` and `workflows/plan_mode_markdown_backup.md` before replacing an existing persistent Markdown plan. If the environment cannot create and verify the backup, stop before overwriting and tell the user. This is an instructed workflow, not a claim that the platform automatically performs backups.

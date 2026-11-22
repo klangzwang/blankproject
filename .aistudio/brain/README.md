@@ -18,3 +18,7 @@ Die Vorlagen liegen in `.aistudio/templates/`.
 - Dauerhaft gültige Architektur-Fakten in `knowledge/` pflegen, nicht nur im Brain-Ordner.
 - Temporäre Logs und Transkripte nicht als Projektwissen behandeln.
 - Brain-Dateien ersetzen nicht die tatsächliche Prüfung des aktuellen Quellcodes.
+
+
+## Abgrenzung zu `artifacts/brain/`
+Dieses Verzeichnis ist für manuell organisierte, aufgabenbezogene Kontextnotizen gedacht. `.aistudio/artifacts/brain/` wird separat erhalten und kann von der Umgebung erzeugte Artefakte enthalten. Beide Verzeichnisse nicht ungeprüft zusammenführen oder löschen.
