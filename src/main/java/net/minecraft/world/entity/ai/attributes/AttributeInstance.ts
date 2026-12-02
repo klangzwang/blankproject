@@ -1,1 +1,1 @@
-// Minecraft-Klasse für Entities und deren Verhalten: AttributeInstance.
+// AttributeInstance: Speichert für ein konkretes LivingEntity den Basiswert eines Attributs, alle angewendeten AttributeModifier (Additiv/Multiplikativ) sowie den daraus berechneten, gecachten Endwert.

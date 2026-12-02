@@ -1,1 +1,1 @@
-// Minecraft-Klasse für Entities und deren Verhalten: Projectile.
+// Projectile: Zentrale Basisklasse für alle Projektile mit Besitzer-Referenz (Owner), Treffererkennung und Flugphysik.

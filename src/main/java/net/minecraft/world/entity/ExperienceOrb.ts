@@ -1,1 +1,1 @@
-// Minecraft-Klasse für Entities und deren Verhalten: ExperienceOrb.
+// ExperienceOrb: Erfahrungspunkte-Kugel, die auf dem Boden liegt, Spieler anzieht und XP vergibt.

@@ -1,1 +1,1 @@
-// Repräsentiert einen Minecraft-Spieler.
+// Player: Zentrale Spielerklasse mit Inventar, Hunger, Erfahrung, Kampflogik, Interaktionen, Schlafen und Statistiken.

@@ -1,1 +1,1 @@
-// Minecraft-Klasse für Entities und deren Verhalten: Mob.
+// Mob: Basisklasse für KI-gesteuerte Mobs mit GoalSelector, Brain, Controls, PathNavigation und Ausrüstungslogik.

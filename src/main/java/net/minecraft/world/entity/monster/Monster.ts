@@ -1,1 +1,1 @@
-// Minecraft-Klasse für Entities und deren Verhalten: Monster.
+// Monster: Basisklasse für feindliche Monster (Spawning in Dunkelheit, Feindseligkeit und Monster-Kategorie).

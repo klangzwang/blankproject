@@ -1,1 +1,1 @@
-// Minecraft-Klasse für Entities und deren Verhalten: Abilities.
+// Abilities: Speichert Spielerfähigkeiten wie Unverwundbarkeit, Fliegen, Flug-/Laufgeschwindigkeit und Instabuild.

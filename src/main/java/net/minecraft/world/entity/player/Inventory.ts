@@ -1,1 +1,1 @@
-// Minecraft-Klasse für Entities und deren Verhalten: Inventory.
+// Inventory: Verwaltet das komplette Spielerinventar (Hotbar, Hauptinventar, Rüstung, Offhand) und Synchronisation.

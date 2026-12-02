@@ -1,1 +1,1 @@
-// Minecraft-Klasse für Entities und deren Verhalten: EntityDimensions.
+// EntityDimensions: Speichert Breite, Höhe und Skalierung der Hitbox eines Entities.

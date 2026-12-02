@@ -1,1 +1,1 @@
-// Basisklasse für lebende Entities mit Gesundheit und Effekten.
+// LivingEntity: Basisklasse für lebende Entities mit Gesundheit, Statuseffekten, Attributen, Inventar, Schadens-/Kampflogik und Tod.

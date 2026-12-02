@@ -1,1 +1,1 @@
-// Minecraft-Klasse für Entities und deren Verhalten: Animal.
+// Animal: Basisklasse für Zuchttiere mit Futtererkennung, Paarungs-/Liebesmodus und Baby-Erzeugung.

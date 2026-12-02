@@ -1,1 +1,1 @@
-// Minecraft-Klasse für Entities und deren Verhalten: AbstractArrow.
+// AbstractArrow: Basisklasse für Pfeil-Projektile mit Flugbahn, Krit-Schaden, Durchschlag, Aufsammeln und Steckenbleiben.

@@ -1,1 +1,1 @@
-// Beschreibt den Typ und die Erzeugung einer Entity.
+// EntityType: Registriert und erstellt alle Entity-Typen inklusive Hitbox, Spawn-Regeln, Kategorie und Factory-Funktion.

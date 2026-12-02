@@ -1,1 +1,1 @@
-// Minecraft-Klasse für Entities und deren Verhalten: ThrowableProjectile.
+// ThrowableProjectile: Basisklasse für geworfene Projektile mit Schwerkraft und Wasserwiderstand.
