@@ -1,1 +1,0 @@
-// AttributeModifier: Definiert eine Wertänderung an einem AttributeInstance über eine eindeutige ID/ResourceLocation, einen numerischen Betrag und eine Rechenoperation (ADD_VALUE, ADD_MULTIPLIED_BASE, ADD_MULTIPLIED_TOTAL).

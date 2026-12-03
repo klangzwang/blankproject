@@ -1,1 +1,0 @@
-// Beschreibt ein registrierbares Soundereignis.

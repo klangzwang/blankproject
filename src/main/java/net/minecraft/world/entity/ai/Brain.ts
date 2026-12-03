@@ -1,1 +1,0 @@
-// Brain: Zentrale gehirnbasierte KI-Komponente eines LivingEntity. Verwaltet gespeicherte Memories, Sensoren, registrierte Activities, Prioritäts-/Kern-Tasks und den Tick-Ablauf (Aktualisieren, Verfallen von Memories, Ausführen aktiver Behaviors und Wechseln von Aktivitäten).

@@ -1,1 +1,0 @@
-// Salmon: Lachs als Schwarmfisch.

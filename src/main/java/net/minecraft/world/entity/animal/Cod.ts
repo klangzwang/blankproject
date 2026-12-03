@@ -1,1 +1,0 @@
-// Cod: Kabeljau als Schwarmfisch.

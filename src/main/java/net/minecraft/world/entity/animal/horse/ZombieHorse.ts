@@ -1,1 +1,0 @@
-// ZombieHorse: Zombie-Pferd.
