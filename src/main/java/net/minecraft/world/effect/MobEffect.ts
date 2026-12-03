@@ -1,1 +1,0 @@
-// Definiert einen Statuseffekt.

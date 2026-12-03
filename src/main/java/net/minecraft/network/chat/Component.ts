@@ -1,1 +1,0 @@
-// Repräsentiert strukturierten Minecraft-Text.

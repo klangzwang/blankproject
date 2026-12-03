@@ -57,8 +57,6 @@ configurations {
 }
 
 repositories {
-    mavenCentral()
-    maven { url = "https://chickenbones.net/maven" }
     maven { url = "https://maven.blamejared.com/" }
     maven { url = "https://dvs1.progwml6.com/files/maven" }
     maven { url = "https://maven.cil.li/" }
@@ -72,21 +70,17 @@ repositories {
 dependencies
 {
     implementation "net.neoforged:neoforge:${neo_version}"
-    implementation "io.codechicken:CodeChickenLib:${minecraft_version}-${ccl_version}"
     implementation("maven.modrinth:athena-ctm:4.0.6")
 
-    implementation "software.bernie.geckolib:geckolib-neoforge-1.21.1:4.9.3"
-    jarJar "software.bernie.geckolib:geckolib-neoforge-1.21.1:4.9.3"
+    implementation "software.bernie.geckolib:geckolib-neoforge-1.21.1:4.9.5"
+    jarJar "software.bernie.geckolib:geckolib-neoforge-1.21.1:4.9.5"
+
+    implementation "org.sejda.imageio:webp-imageio:0.1.6"
+    jarJar "org.sejda.imageio:webp-imageio:0.1.6"
 
     implementation("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}") {
         transitive false
     }
-
-    /*implementation files("libs/withercomps-${minecraft_version}-1.0.0.jar")
-    jarJar files("libs/withercomps-${minecraft_version}-1.0.0.jar")*/
-
-    //runtimeOnly "curse.maven:CTM-267602:5587515"
-    //implementation "net.createmod.ponder:ponder-neoforge:1.0.87+mc1.21.1"
 }
 
 tasks.withType(ProcessResources).configureEach {
