@@ -3,7 +3,7 @@
 **Status:** Verbindliche Projektregel  
 **Geltungsbereich:** Alle Arbeitsmodi und Aufgaben in diesem Projekt, insbesondere PLAN-Modus, Implementierung, Analyse, Recherche, Tests und Aufräumarbeiten.
 
-Diese Datei ergänzt `.aistudio/AGENTS.md`. Sie ersetzt keine bestehenden Projektregeln. Bei Konflikten gilt: **Wichtige Daten dürfen nicht stillschweigend verloren gehen. Im Zweifel zuerst sichern und anschließend nachfragen.**
+Diese Datei ergänzt `.aistudio/AGENTS.md`. Sie regelt verbindlich die Sicherungs-, Archivierungs- und Aufbewahrungsorte. `.aistudio/AGENTS.md` regelt Projektarchitektur und Implementierungsgrenzen. Bei Konflikten über Sicherungspfade und Dateiaufbewahrung hat diese Datei Vorrang; bei Konflikten über Architektur und Implementierungsumfang hat `AGENTS.md` Vorrang. In jedem Fall gilt: **Wichtige Daten dürfen nicht stillschweigend verloren gehen. Im Zweifel zuerst sichern und anschließend nachfragen.**
 
 ## 1. Grundregel: Vor Änderungen sichern
 
@@ -38,6 +38,8 @@ Daher gilt:
 - Nicht davon ausgehen, dass eine Datei sicher ist, nur weil sie bereits in einem früheren Artifact enthalten war.
 
 ## 3. `implementations_plan.md` dauerhaft versionieren
+
+Der in dieser Datei verwendete kanonische Dateiname lautet `implementations_plan.md` (mit „s“ nach „implementation“). Da ältere Arbeitsstände abweichend `implementation_plan.md` heißen können, muss AI Studio vor jeder Aktion den tatsächlichen Dateinamen im aktuellen Repository prüfen. Niemals allein aufgrund dieser Richtlinie eine Datei umbenennen oder eine zweite aktive Plan-Datei erzeugen.
 
 `implementations_plan.md` ist eine wichtige Projektdatei. Sie darf nicht ohne vorherige Sicherung überschrieben oder gelöscht werden.
 
@@ -105,6 +107,8 @@ Weitere Sicherungen können passend nach `.aistudio/backups/` eingeordnet werden
 
 ## 7. PLAN-Modus: besondere Vorsicht
 
+Diese Regel gilt unabhängig davon, ob AI Studio im PLAN-Modus eine Datei im Artifact-Arbeitsbereich neu generiert. Der dauerhafte Archivort für frühere und fertige Planversionen ist `.aistudio/berichte/`; `.aistudio/backups/plan/` ist hierfür nicht zu verwenden, sofern der Benutzer diese Richtlinie nicht ausdrücklich ändert.
+
 Vor jedem PLAN-Durchlauf:
 
 1. Bestehende Artifact-Dateien und wichtige Arbeitsdateien prüfen.
@@ -150,4 +154,4 @@ Mindestens angeben:
 
 ## Kurzer Hinweis für neue Aufgaben
 
-Vor jeder Aufgabe, insbesondere vor einem PLAN-Durchlauf, diese Datei vollständig lesen und ihre Regeln verbindlich anwenden. Wichtige Dateien zuerst sichern, erst danach ändern oder löschen. Dauerhafte Berichte und Planversionen unter `.aistudio/berichte/` ablegen – niemals ausschließlich im Artifact-Arbeitsbereich.
+Vor jeder Aufgabe, insbesondere vor einem PLAN-Durchlauf, sowohl diese Datei als auch `.aistudio/AGENTS.md` vollständig lesen und ihre jeweils zuständigen Regeln verbindlich anwenden. Wichtige Dateien zuerst sichern, erst danach ändern oder löschen. Dauerhafte Berichte und Planversionen unter `.aistudio/berichte/` ablegen – niemals ausschließlich im Artifact-Arbeitsbereich.

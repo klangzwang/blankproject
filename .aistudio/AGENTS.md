@@ -1,6 +1,6 @@
 # AI Studio Agent Instructions — Minecraft Frontend / WitherUtils
 
-This file is the primary operating contract for this workspace. Read it completely before every project task. Then read the relevant knowledge, workflow and template documents. The current GitHub repository is the technical source of truth; this directory is the project knowledge and collaboration contract.
+This file is the primary operating contract for this workspace. Read it completely before every project task. Then read the relevant knowledge, workflow and template documents. The current GitHub repository is the technical source of truth; this directory is the project knowledge and collaboration contract. Read `.aistudio/AI_STUDIO_PRESERVATION_RULES.md` alongside this file before every task. For backups, archival locations, PLAN-mode artifacts and file-retention procedures, that preservation document is the detailed authority; this file must not define conflicting backup paths.
 
 ## 1. Project status and binding scope
 
@@ -41,7 +41,7 @@ All current frontend implementation belongs under `src/main/java/net/minecraft/`
 - Keep Java-oriented OOP discipline: explicit types, classes, interfaces, enums, constructors, getters/setters where appropriate, controlled nullability, and clear API boundaries.
 - Keep presentation, state, rendering, resource loading and game/runtime responsibilities separated according to the existing project architecture.
 - Do not assume React is present or needed. Do not add React dependencies or a parallel frontend without explicit approval and repository evidence.
-- `main.tsx` is an explicitly permitted frontend entry-point file. It may be used as the application entry point when consistent with the existing Vite/project configuration. This permission does not authorize a separate React frontend, code under `src/main/java/net/frontend/`, or additional `.tsx` files.
+- The explicitly permitted Vite frontend entry-point path is `src/main.tsx` (repository-root-relative). It is the browser bootstrap referenced by the root `index.html`, subject to verification of the actual Vite configuration. `src/main/java/net/minecraft/client/main/Main.ts` is a separate, existing Minecraft-side TypeScript class and is not interchangeable with the Vite entry file. The entry point should import and initialize the existing Minecraft-side startup class/API after its actual exports and constructor/startup contract have been inspected. This permission does not authorize a separate React frontend, code under `src/main/java/net/frontend/`, or additional `.tsx` files.
 - Do not create a second renderer, resource pipeline, world model, GUI toolkit or competing architecture when a suitable existing system can be extended.
 
 ### 3.2 Deferred WitherUtils Java mod
@@ -71,12 +71,13 @@ After the approved frontend entry point, implementation must use **only files th
 
 ### 4.2 `main.tsx` entry-point exception
 
-`main.tsx` is the only explicitly permitted new frontend source-file exception when a working entry point is required and no suitable existing entry point is present.
+`src/main.tsx` is the only explicitly permitted new frontend source-file exception when a working entry point is required and no suitable existing entry point is present. The root `index.html` and Vite configuration must be inspected to confirm the expected entry path before creating or wiring it.
 
 - First inspect the repository for an existing entry point and the current Vite configuration. Reuse an existing suitable entry point if one exists.
-- If no suitable entry point exists, `main.tsx` may be created or completed as the frontend entry point, provided the task explicitly includes entry-point work.
+- If no suitable entry point exists, `src/main.tsx` may be created or completed as the frontend entry point, provided the task explicitly includes entry-point work.
+- The `.tsx` extension alone does not require React. Use React/JSX only if the existing application setup and an explicitly approved requirement call for it. Do not add, remove or change React dependencies merely to settle this question; inspect `package.json`, Vite configuration and existing imports first.
 - Do not create additional `.tsx` files. Do not use this exception to establish a separate React frontend or bypass the existing scaffold.
-- All application systems and feature logic after the entry point must be implemented in existing files/placeholders under `src/main/java/net/minecraft/`.
+- All application systems and feature logic after the entry point must be implemented in existing files/placeholders under `src/main/java/net/minecraft/`. The existing `src/main/java/net/minecraft/client/main/Main.ts` must be inspected and, where appropriate, completed in place; do not create a second Minecraft startup class.
 
 ### 4.3 Complete placeholders in place
 
@@ -95,7 +96,11 @@ This rule explicitly applies to (but is not limited to) the existing `Player.ts`
 
 If a target file already contains working code, inspect it and extend it in place. Preserve existing behavior and public APIs unless the approved task explicitly requires a change. Do not overwrite an existing implementation wholesale merely because a different design seems easier.
 
-### 4.5 Missing target or unavoidable structural gap
+### 4.5 UI, test files and other missing targets
+
+The existing-file-only rule applies equally to UI/screens, GUI modules, game tests, integration tests, fixtures and test utilities. Use and complete the existing placeholders in their intended locations. Do not create a new test or UI source file just because the current placeholder is empty. If a necessary target file or extension point is absent, follow the stop-and-ask procedure below. Configuration changes needed to run an existing test setup must also be scoped, explained and approved when they exceed the task.
+
+### 4.6 Missing target or unavoidable structural gap
 
 If the required class, file, type or extension point does not exist:
 
@@ -185,7 +190,7 @@ Do not document code as implemented before it exists and is verified. Distinguis
 
 ### 9.6 Future Plan Mode Markdown backup
 
-When a future authorized workflow overwrites a persistent Markdown plan, preserve the complete prior version first in `.aistudio/backups/plan/` using a unique timestamped filename. Never overwrite an earlier backup. Verify both files after writing and report the backup path. This is a workflow requirement, not an assumed platform feature.
+When a future authorized workflow overwrites a persistent Markdown plan, follow `.aistudio/AI_STUDIO_PRESERVATION_RULES.md`. Archive the complete prior version in `.aistudio/berichte/` using a unique timestamped filename, never overwrite an earlier archive, verify the copy, and report its path. Use the canonical active filename `implementations_plan.md` unless the repository's actual current file is named differently; inspect before assuming either spelling.
 
 ## 10. Future Java source audit (inactive until resumed)
 
@@ -197,4 +202,4 @@ When a task changes active frontend architecture, durable shared capabilities, p
 
 ## 12. Plan Mode Markdown overwrite protection
 
-Follow `knowledge/plan_mode_backup.md` and `workflows/plan_mode_markdown_backup.md` before replacing an existing persistent Markdown plan. If the environment cannot create and verify the backup, stop before overwriting and tell the user. Do not make recursive backups of files already in the backup directory.
+Before replacing or regenerating any persistent Markdown plan, read and follow `.aistudio/AI_STUDIO_PRESERVATION_RULES.md` in full. The plan archive location is `.aistudio/berichte/`; do not use `.aistudio/backups/plan/` unless the user explicitly changes the preservation policy. Inspect the repository to determine the actual active plan filename; the preservation policy currently names `implementations_plan.md`. If the environment cannot create and verify the required backup, stop before overwriting and tell the user. Never overwrite an existing archived version and do not recursively back up files already archived.
