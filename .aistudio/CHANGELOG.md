@@ -1,5 +1,13 @@
 # AI Studio system changelog
 
+## 2026-12-04 — Rule harmonization, legacy cleanup, and pure TypeScript frontend repair
+
+- Harmonized `.aistudio/knowledge/plan_mode_backup.md` and `.aistudio/workflows/plan_mode_markdown_backup.md` with `.aistudio/AI_STUDIO_PRESERVATION_RULES.md` and `.aistudio/AGENTS.md` to use `.aistudio/berichte/` exclusively for Plan Mode backups and archives.
+- Clarified `.aistudio/AGENTS.md` §4.1 (distinguishing `src/` source-file constraints from `.aistudio/berichte/` and `.aistudio/backups/scripts/` archival/script rules), §4.5 (pure TypeScript DOM/Canvas GUI inside existing `client/gui/` placeholders), and §11 (`.aistudio/CHANGELOG.md` reference).
+- Backed up modified/removed docs under `.aistudio/backups/docs/` and archived plan snapshots under `.aistudio/berichte/`, then removed obsolete `.aistudio/backups/plan/`, empty `.aistudio/backups/python/`, and the 0-byte `.aistudio/7319271d-6d1f-4e96-8c98-9f649bfc6b8d` marker.
+- Implemented `Player.ts` and `Inventory.ts` in place (resolving all 9 TypeScript compiler errors), wired `Main.ts` -> `src/main.tsx` -> `index.html`, and implemented pure TypeScript DOM/Canvas HUD, Inspector, and `InventoryScreen` across `GuiGraphics.ts`, `Screen.ts`, `AbstractContainerScreen.ts`, `InventoryScreen.ts`, and `Gui.ts`.
+- Verified `tsc --noEmit` and `vite build` pass with zero errors.
+
 ## 2026-12-04 — Version 4: current frontend focus and deferred Java status
 
 - Updated the primary agent contract to make `src/main/java/net/minecraft/` the sole active Minecraft frontend area (TypeScript / Three.js).

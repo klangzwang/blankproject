@@ -60,14 +60,15 @@ This section is binding for all active Minecraft frontend implementation tasks. 
 
 ### 4.1 Use the existing repository scaffold only
 
-After the approved frontend entry point, implementation must use **only files that already exist in the repository**, especially the intentionally prepared placeholder files.
+After the approved frontend entry point, application source implementation under `src/` must use **only files that already exist in the repository**, especially the intentionally prepared placeholder files.
 
-- Do not create new classes, interfaces, enums, components, services, managers, utilities, models, folders or other source files merely because the implementation needs them.
+- Do not create new classes, interfaces, enums, components, services, managers, utilities, models, folders or other source files under `src/` merely because the implementation needs them.
 - Do not create parallel files with alternative names or duplicate responsibilities.
 - Do not move an implementation into a newly invented file to avoid completing its intended placeholder.
 - Do not replace an existing placeholder with a newly created class in another location.
 - An empty or comment-only file is an intentional implementation target unless current repository evidence clearly proves otherwise. Do not treat it as obsolete or unusable.
 - Before implementation, inspect the existing directory tree and identify the exact target files. List the intended files in the plan before changing them.
+- **Scope boundary for `.aistudio/` and helper scripts:** The strict existing-file restriction above governs product source code under `src/` (subject only to the `src/main.tsx` bootstrap exception in Section 4.2). Creating audit/completion reports and archived plans under `.aistudio/berichte/`, pre-change backups under `.aistudio/backups/`, or temporary analysis/conversion helper scripts (backed up under `.aistudio/backups/scripts/` before modification/deletion) is governed and explicitly permitted by `.aistudio/AI_STUDIO_PRESERVATION_RULES.md`.
 
 ### 4.2 `main.tsx` entry-point exception
 
@@ -98,7 +99,7 @@ If a target file already contains working code, inspect it and extend it in plac
 
 ### 4.5 UI, test files and other missing targets
 
-The existing-file-only rule applies equally to UI/screens, GUI modules, game tests, integration tests, fixtures and test utilities. Use and complete the existing placeholders in their intended locations. Do not create a new test or UI source file just because the current placeholder is empty. If a necessary target file or extension point is absent, follow the stop-and-ask procedure below. Configuration changes needed to run an existing test setup must also be scoped, explained and approved when they exceed the task.
+The existing-file-only rule applies equally to UI/screens, GUI modules, game tests, integration tests, fixtures and test utilities. Use and complete the existing placeholders in their intended locations (for HUD, inventory and screens under `src/main/java/net/minecraft/client/gui/`, use pure TypeScript DOM and Canvas in those placeholders rather than introducing React/JSX components). Do not create a new test or UI source file just because the current placeholder is empty. If a necessary target file or extension point is absent, follow the stop-and-ask procedure below. Configuration changes needed to run an existing test setup must also be scoped, explained and approved when they exceed the task.
 
 ### 4.6 Missing target or unavoidable structural gap
 
@@ -198,7 +199,7 @@ For every future explicitly authorized WitherUtils Java task, read `.aistudio/kn
 
 ## 11. Maintaining this knowledge system
 
-When a task changes active frontend architecture, durable shared capabilities, project paths, or agreed status, update the relevant `.aistudio/knowledge/` pages and this changelog in the same task, after verifying the actual code. Do not let documentation claim unimplemented behavior. For routine feature work, update documentation proportionately; do not create needless paperwork for a local implementation detail.
+When a task changes active frontend architecture, durable shared capabilities, project paths, or agreed status, update the relevant `.aistudio/knowledge/` pages and `.aistudio/CHANGELOG.md` in the same task, after verifying the actual code. Do not let documentation claim unimplemented behavior. For routine feature work, update documentation proportionately; do not create needless paperwork for a local implementation detail.
 
 ## 12. Plan Mode Markdown overwrite protection
 
